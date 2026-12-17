@@ -197,7 +197,11 @@ header[data-testid="stHeader"]{background:transparent;}
 /* 메뉴(라디오) 알약 모양 */
 div[data-testid="stRadio"] div[role="radiogroup"]{gap:.45rem;flex-wrap:wrap;justify-content:center;}
 div[data-testid="stRadio"] label{background:#fff;border-radius:999px;padding:.35rem 1rem;box-shadow:0 3px 10px rgba(120,80,60,.10);cursor:pointer;margin:0;}
-div[data-testid="stRadio"] label > div:first-of-type{display:none;}
+div[data-testid="stRadio"] label > div:not(:has([data-testid="stMarkdownContainer"])){display:none;}
+div[data-testid="stRadio"] label > span:not(:has([data-testid="stMarkdownContainer"])){display:none;}
+div[data-testid="stRadio"] label [data-testid="stMarkdownContainer"]{display:block !important;}
+div[data-testid="stRadio"] label p{color:#5B4636;margin:0;font-size:1rem;}
+div[data-testid="stButton"]{display:flex;justify-content:center;}
 div[data-testid="stRadio"] label:has(input:checked){background:linear-gradient(90deg,#FF9F68,#FF7EA8);}
 div[data-testid="stRadio"] label:has(input:checked) p{color:#fff;}
 
