@@ -1,0 +1,7 @@
+streamlit
+orange3
+orange3-imageanalytics
+scikit-learn==1.7.2
+numpy
+pandas
+Pillow
