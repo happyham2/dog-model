@@ -197,8 +197,8 @@ header[data-testid="stHeader"]{background:transparent;}
 /* 메뉴(라디오) 알약 모양 */
 div[data-testid="stRadio"] div[role="radiogroup"]{gap:.45rem;flex-wrap:wrap;justify-content:center;}
 div[data-testid="stRadio"] label{background:#fff;border-radius:999px;padding:.35rem 1rem;box-shadow:0 3px 10px rgba(120,80,60,.10);cursor:pointer;margin:0;}
-div[data-testid="stRadio"] label > div:not(:has([data-testid="stMarkdownContainer"])){display:none;}
-div[data-testid="stRadio"] label > span:not(:has([data-testid="stMarkdownContainer"])){display:none;}
+div[data-testid="stRadio"] label div:not(:has([data-testid="stMarkdownContainer"])):not([data-testid="stMarkdownContainer"]):not([data-testid="stMarkdownContainer"] *){display:none !important;}
+div[data-testid="stRadio"] label span:not([data-testid="stMarkdownContainer"] *):not(:has([data-testid="stMarkdownContainer"])){display:none !important;}
 div[data-testid="stRadio"] label [data-testid="stMarkdownContainer"]{display:block !important;}
 div[data-testid="stRadio"] label p{color:#5B4636;margin:0;font-size:1rem;}
 div[data-testid="stButton"]{display:flex;justify-content:center;}
@@ -384,6 +384,14 @@ def go(page: str):
     st.session_state.page = page
 
 
+def stretch() -> dict:
+    """버튼을 컬럼 너비에 꽉 채우는 옵션 (Streamlit 버전에 따라 이름이 달라서 자동 선택)."""
+    import inspect
+
+    params = inspect.signature(st.button).parameters
+    return {"width": "stretch"} if "width" in params else {"use_container_width": True}
+
+
 def make_thumb(img: Image.Image) -> bytes:
     t = img.copy()
     t.thumbnail((200, 200))
@@ -419,7 +427,7 @@ def page_home():
     )
     c1, c2, c3 = st.columns([1, 2, 1])
     with c2:
-        st.button("🐾 지금 시작하기", on_click=go, args=(PAGES[1],), key="start")
+        st.button("🐾 지금 시작하기", on_click=go, args=(PAGES[1],), key="start", **stretch())
 
     seen = len(st.session_state.history)
     if seen:
@@ -480,7 +488,7 @@ def page_predict():
 
     c1, c2, c3 = st.columns([1, 3, 1])
     with c2:
-        clicked = st.button("🔍 누굴 닮았는지 볼까요?", key="analyze")
+        clicked = st.button("🔍 누굴 닮았는지 볼까요?", key="analyze", **stretch())
 
     if clicked and key not in st.session_state.results:
         try:
