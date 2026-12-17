@@ -1,4 +1,9 @@
 import os
+
+# Orange가 내부적으로 Qt(화면 라이브러리)를 import 하므로, 화면 없는 서버에서도 동작하게 설정
+# (반드시 Orange import 보다 먼저 와야 합니다)
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+
 import pickle
 import tempfile
 
